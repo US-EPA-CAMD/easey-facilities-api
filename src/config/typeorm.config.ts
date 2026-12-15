@@ -5,6 +5,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmOptionsFactory, TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { LoggerOptions } from 'typeorm';
+import { TypeOrmLogger } from '@us-epa-camd/easey-common/logger';
 
 @Injectable()
 export class TypeOrmConfigService implements TypeOrmOptionsFactory {
@@ -62,6 +63,7 @@ export class TypeOrmConfigService implements TypeOrmOptionsFactory {
       },
       // Enable SQL Logging. Values are: true | false | 'all' | 'query', 'error', 'schema', 'warn', 'info', 'log'
       logging: sqlLogging,
+      logger: new TypeOrmLogger(sqlLogging),
       // Logs queries exceeding this limit (does not terminate, 'statement_timeout' terminates them).
       maxQueryExecutionTime: this.configService.get<number>('app.maxQueryExecutionTime'),
     };
